@@ -234,7 +234,7 @@ def build_for_module(module_dir: Path, abis=('armeabi-v7a',)):
 
 
 def build():
-    native_tv, assets_tv = build_for_module(ROOT / 'android-tv', abis=('armeabi-v7a',))
+    native_tv, assets_tv = build_for_module(ROOT / 'android-tv', abis=('arm64-v8a',))
     native_mobile, assets_mobile = build_for_module(ROOT / 'android-mobile', abis=('armeabi-v7a', 'arm64-v8a'))
     return native_tv, native_mobile, assets_tv, assets_mobile
 

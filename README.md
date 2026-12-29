@@ -6,7 +6,7 @@
   </picture>
   <h1>Marco Movie</h1>
   <p>支持 Android 电视、手机、平板，HarmonyOS NEXT（手机 / 平板 / 智慧屏），Apple TV（tvOS）及 Windows / macOS / iOS 多端自适应的播放器。</p>
-  <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 手机：0.8.3 · Android 电视：0.7.40 · Android Lite：0.5.14 · Windows：0.7.13 · macOS：0.7.6 · iOS：0.9.4 · Apple TV：0.2.2 · HarmonyOS NEXT：0.2.3 · 各端独立更新</p>
+  <p>作者：<a href="https://github.com/Pilipala9919">Pilipala</a> · Android 手机：0.8.3 · Android 电视：0.7.41 · Android Lite：0.5.14 · Windows：0.7.13 · macOS：0.7.6 · iOS：0.9.4 · Apple TV：0.2.2 · HarmonyOS NEXT：0.2.3 · 各端独立更新</p>
   <p><a href="https://marco.pilipala9919.com/movie/"><strong>官网下载（夸克 / 百度网盘）</strong></a> · <a href="docs/USER_GUIDE.md">使用指南</a> · <a href="docs/BUILD.md">构建说明</a> · <a href="docs/PRIVACY.md">隐私说明</a> · <a href="https://github.com/Pilipala9919/MarcoMovie/releases">源码与版本记录</a></p>
   <p><strong>国内下载认准官网 marco.pilipala9919.com，夸克 / 百度网盘免费下载；本软件完全免费，收费的都是二开冒充，请勿付费。</strong>GitHub 只放源码、版本记录与校验文件。</p>
 </div>
@@ -45,7 +45,7 @@ Marco Movie 希望让大屏电视、随身手机、平板电脑与桌面端上�
 
 1. 在[官网下载页](https://marco.pilipala9919.com/movie/)（夸克 / 百度网盘）下载对应系统的安装包，并核对官网公布的 SHA-256 校验值。GitHub 的 [Releases](https://github.com/Pilipala9919/MarcoMovie/releases) 只作源码与版本记录、校验文件核对用，国内下载请走官网。
 2. 根据设备选择独立安装包：
-   - **Android 设备**：电视/盒子用 `-android-tv.apk`（ARM 32 位），手机/平板用 `-android-mobile.apk`（ARM 32/64 位）；旧 Android 4.0+ 设备选择独立 `-android-lite.apk`。
+   - **Android 设备**：电视/盒子用 `-android-tv.apk`（ARM 64 位），手机/平板用 `-android-mobile.apk`（ARM 32/64 位）；旧 Android 4.0+ 设备选择独立 `-android-lite.apk`。
    - **Apple TV（tvOS 16.0+）**：下载 `-tvos-appletv-unsigned.ipa` 未签名包，通过 Xcode、Sideloadly、自签工具或巨魔（TrollStore tvOS）安装。
    - **HarmonyOS NEXT（API 12+ 手机 / 平板 / 2in1 / 智慧屏）**：下载 `-harmonyos-universal.hap` 通用未签名包，使用 DevEco Studio 自动签名或 `hap-sign-tool` 签名后通过 `hdc install` 安装。
    - **Windows / macOS / iOS**：下载对应 `-windows-x64-setup.exe` / `-windows-x64-portable.zip`、`-macos-desktop.zip` 或 `-ios-iphone-ipad-unsigned.ipa`。最低系统声明不代表已通过每台设备的实测；每次修复与验证范围见[版本记录](CHANGELOG.md)。
@@ -74,7 +74,7 @@ Marco Movie 希望让大屏电视、随身手机、平板电脑与桌面端上�
 ## 项目结构与开发
 
 ```text
-android-tv/             独立原生 Android TV / 盒子工程（armeabi-v7a）、独立测试与依赖清单
+android-tv/             独立原生 Android TV / 盒子工程（arm64-v8a）、独立测试与依赖清单
 android-mobile/         独立原生 Android 手机 / 平板工程（armeabi-v7a + arm64-v8a）、独立测试与依赖清单
 lite/                   独立 Android 4.0+（API 14+）Lite 工程与版本清单
 shared/                 跨平台共享层（CatPaw 运行时、跨平台脚本宿主、公共 Java 与一致性样本）

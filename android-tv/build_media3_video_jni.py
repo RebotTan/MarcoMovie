@@ -1,4 +1,4 @@
-"""Build the TV's v7a video JNI adapters against its pinned libgav1 and libvpx engines."""
+"""Build the TV's arm64 video JNI adapters against its pinned libgav1 and libvpx engines."""
 
 from io import BytesIO
 from pathlib import Path
@@ -19,7 +19,7 @@ SOURCE_SHA256 = "b77e7958fa98a930a324517c9a93fdff04a328ebaedb1c288972f3e468d17dc
 FFMPEG_71_NAME = "ffmpeg-7.1.1.tar.xz"
 FFMPEG_71_URL = "https://ffmpeg.org/releases/" + FFMPEG_71_NAME
 FFMPEG_71_SHA256 = "733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1"
-ABI = "armeabi-v7a"
+ABI = "arm64-v8a"
 JNI_PREFIX = "libraries/decoder_"
 
 
@@ -93,7 +93,7 @@ def build_preview_ffmpeg_jni(ndk, packaged, work):
     out = preview_work / soname
     subprocess.run([
         str(compiler),
-        "--target=armv7a-linux-androideabi23",
+        "--target=aarch64-linux-android23",
         "--sysroot=" + str(ndk / "sysroot"),
         "-std=c11", "-fPIC", "-shared", "-O2",
         "-Wall", "-Wextra", "-Wno-deprecated-declarations",
@@ -184,7 +184,7 @@ def build(ndk, packaged):
     work.mkdir(parents=True, exist_ok=True)
     copy_jni_inputs(source_archive(), work)
     compiler = ndk / "bin" / ("clang++.exe" if os.name == "nt" else "clang++")
-    common = [str(compiler), "--target=armv7a-linux-androideabi23", "--sysroot=" + str(ndk / "sysroot"),
+    common = [str(compiler), "--target=aarch64-linux-android23", "--sysroot=" + str(ndk / "sysroot"),
               "-std=c++17", "-fPIC", "-shared", "-O2", "-static-libstdc++",
               "-ffile-prefix-map=" + str(work.resolve()) + "=.",
               "-Wl,--no-undefined,-Bsymbolic,-z,max-page-size=16384", "-Wl,--strip-all"]

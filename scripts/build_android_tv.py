@@ -29,7 +29,7 @@ from build_quickjs_deadline import build as build_quickjs_deadline
 MODULE = ROOT / 'android-tv'
 SRC = MODULE / 'src/main'
 BUILD = MODULE / 'build'
-ABIS = ('armeabi-v7a',)
+ABIS = ('arm64-v8a',)
 
 
 def build_tv_python_runtime():
@@ -98,7 +98,7 @@ def main():
                 if pkg:
                     packages.append(pkg)
                 for name in z.namelist():
-                    if name.startswith('jni/armeabi-v7a/') and name.endswith('.so'):
+                    if name.endswith('.so') and any(name.startswith(f'jni/{abi}/') for abi in ABIS):
                         native_files['lib/' + name[4:]] = z.read(name)
                     if name.startswith('res/') and not name.endswith('/'):
                         target = (unpack / name).resolve()
@@ -127,10 +127,9 @@ def main():
             if item.get('native_members'):
                 with zipfile.ZipFile(jar) as z:
                     for name in item['native_members']:
-                        if not (name.startswith('lib/armeabi-v7a/') or name.startswith('lib/arm64-v8a/')) or not name.endswith('.so'):
+                        if not name.endswith('.so') or not any(name.startswith(f'lib/{abi}/') for abi in ABIS):
                             raise RuntimeError('Unexpected native dependency member')
-                        if name.startswith('lib/armeabi-v7a/'):
-                            native_files[name] = z.read(name)
+                        native_files[name] = z.read(name)
 
     import sys
     sys.path.insert(0, str(MODULE))
