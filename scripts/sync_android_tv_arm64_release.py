@@ -249,7 +249,13 @@ def dispatch_release(token, version, code):
     api_json(url, token, method="POST", body=body)
     log("已触发 {} 的 {}（android-tv v{} / {}）".format(FORK_REPO, WORKFLOW, version, code))
 
-
+def has_release_secret(token):
+    url = "https://api.github.com/repos/{}/actions/secrets?per_page=100".format(FORK_REPO)
+    try:
+        data = api_json(url, token)
+    except Exception:
+        return False
+    return any(item.get("name") == "ANDROID_RELEASE_KEYSTORE_B64" for item in (data or {}).get("secrets", []))
 def main():
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
     with LOCK_FILE.open("w") as lock:
@@ -286,6 +292,9 @@ def main():
             return 0
 
         log("发现上游新 TV release: {}".format(latest["tag"]))
+        if not has_release_secret(token):
+            log("缺少 repository secret ANDROID_RELEASE_KEYSTORE_B64，暂不准备 release；配置后下次运行自动同步")
+            return 1
         ensure_repo_ready()
 
         tag_ref = "refs/tags/" + latest["tag"]
