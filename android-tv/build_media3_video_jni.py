@@ -7,7 +7,9 @@ import os
 import re
 import subprocess
 import tarfile
+import time
 import urllib.request
+import urllib.error
 
 MODULE = Path(__file__).resolve().parent
 SOURCE_NAME = "marco-decoder-sources.tar.xz"
@@ -27,9 +29,17 @@ def ffmpeg_headers_archive():
     cache = MODULE.parent / "tools/java-dependencies" / FFMPEG_71_NAME
     cache.parent.mkdir(parents=True, exist_ok=True)
     if not cache.is_file():
-        req = urllib.request.Request(FFMPEG_71_URL, headers={"User-Agent": "MarcoMovie-Build/1.0"})
-        with urllib.request.urlopen(req, timeout=120) as response:
-            data = response.read()
+        data = None
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(FFMPEG_71_URL, headers={"User-Agent": "MarcoMovie-Build/1.0"})
+                with urllib.request.urlopen(req, timeout=120) as response:
+                    data = response.read()
+                break
+            except (urllib.error.URLError, OSError) as exc:
+                if attempt == 4:
+                    raise RuntimeError(f"FFmpeg 7.1.1 headers download failed after 5 attempts: {exc}") from exc
+                time.sleep(5 * (2 ** attempt))
         if hashlib.sha256(data).hexdigest() != FFMPEG_71_SHA256:
             raise ValueError("FFmpeg 7.1.1 headers archive digest mismatch")
         temp = cache.with_suffix(f".{os.getpid()}.tmp")
