@@ -13,7 +13,7 @@ ENV = dict(os.environ, JAVA_HOME=str(JDK), PATH=str(JDK / 'bin') + os.pathsep + 
 # MARCOMOVIE_KEY_PASSWORD; an externally provided value is never overridden.
 ENV.setdefault('MARCOMOVIE_KEY_PASSWORD', 'android')
 
-RELEASE_SIGNER_SHA256 = '2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de'
+RELEASE_SIGNER_SHA256 = 'a9594d7cbce589eb3474809eaa151c0ee296a82a70b31fd62dbc6b1147955b8f'
 
 
 def exe(parent, name):
